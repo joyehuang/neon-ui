@@ -1,0 +1,1437 @@
+.demo-surgical-undo {
+  color-scheme: light;
+  --su-ground: #f3f2ee;
+  --su-chassis-hi: #f1f0ec;
+  --su-chassis-lo: #e7e5de;
+  --su-panel: #ffffff;
+  --su-well: #eae8e1;
+  --su-well-deep: #dedbd2;
+  --su-ink: #111111;
+  --su-ink-soft: #2e2d2a;
+  --su-muted: #5a5852;
+  --su-hairline: rgba(17, 17, 17, 0.1);
+  --su-hairline-strong: rgba(17, 17, 17, 0.19);
+  --su-orange: #ff4d00;
+  --su-orange-fill: #c83700;
+  --su-orange-ink: #b83200;
+  --su-orange-soft: #fff2eb;
+  --su-orange-border: rgba(255, 77, 0, 0.42);
+  --su-emerald: #0f7a4a;
+  --su-emerald-soft: #ecf8f2;
+  --su-emerald-border: rgba(15, 122, 74, 0.38);
+  --su-font-sans: var(
+    --ui-font-sans,
+    "Inter",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif
+  );
+  --su-font-mono: var(
+    --ui-font-mono,
+    "JetBrains Mono",
+    "SF Mono",
+    ui-monospace,
+    Menlo,
+    monospace
+  );
+  --su-font-serif: var(
+    --font-serif,
+    "Instrument Serif",
+    Georgia,
+    "Times New Roman",
+    serif
+  );
+
+  --ui-background: #ffffff;
+  --ui-foreground: #111111;
+  --ui-muted: #eae8e1;
+  --ui-muted-foreground: #5a5852;
+  --ui-border: #d4d1c7;
+  --ui-input: #85827a;
+  --ui-primary: #111111;
+  --ui-primary-foreground: #ffffff;
+  --ui-ring: rgba(255, 77, 0, 0.28);
+  --ui-ring-border: #ff4d00;
+
+  font-family: var(--su-font-sans);
+  color: var(--su-ink);
+  background: var(--su-ground);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.demo-surgical-undo .su-chassis {
+  max-width: 1380px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  padding: 0.78rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--su-hairline-strong);
+  background: linear-gradient(
+    180deg,
+    var(--su-chassis-hi) 0%,
+    var(--su-chassis-lo) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 18px 40px -28px rgba(17, 17, 17, 0.24);
+}
+
+.demo-surgical-undo .su-fascia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.5rem 0.72rem;
+  border-radius: 0.68rem;
+  border: 1px solid var(--su-hairline);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.demo-surgical-undo .su-fascia-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.demo-surgical-undo .su-badge {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.24rem 0.48rem;
+  border-radius: 0.34rem;
+  background: var(--su-ink);
+  color: #f8f7f3;
+  font-family: var(--su-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: inset 0 -2px 0 var(--su-orange);
+  flex-shrink: 0;
+}
+
+.demo-surgical-undo .su-brand-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.52rem;
+  min-width: 0;
+}
+
+.demo-surgical-undo .su-title {
+  margin: 0;
+  font-family: var(--su-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--su-ink);
+  white-space: nowrap;
+}
+
+.demo-surgical-undo .su-signal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.16rem 0.54rem;
+  border-radius: 999px;
+  border: 1px solid var(--su-hairline-strong);
+  background: var(--su-well);
+  color: var(--su-ink-soft);
+  font-family: var(--su-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.demo-surgical-undo .su-signal-pill[data-tone="human"] {
+  border-color: var(--su-ink);
+  background: var(--su-ink);
+  color: #ffffff;
+}
+
+.demo-surgical-undo .su-signal-pill[data-tone="agent"] {
+  border-color: var(--su-orange-fill);
+  background: var(--su-orange-fill);
+  color: #ffffff;
+}
+
+.demo-surgical-undo .su-signal-pill[data-tone="rewind"] {
+  border-color: var(--su-emerald);
+  background: var(--su-emerald);
+  color: #ffffff;
+}
+
+.demo-surgical-undo .su-signal-led {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.demo-surgical-undo .su-fascia-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.demo-surgical-undo .su-btn[data-slot="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  height: 2rem;
+  padding-inline: 0.72rem;
+  border-radius: 0.46rem;
+  border: 1px solid var(--su-hairline-strong);
+  background: var(--su-panel);
+  color: var(--su-ink);
+  font-family: var(--su-font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 120ms ease,
+    box-shadow 160ms ease;
+}
+
+.demo-surgical-undo .su-btn[data-slot="button"]:hover:not([data-disabled]) {
+  background: var(--su-well);
+  border-color: var(--su-ink);
+}
+
+.demo-surgical-undo .su-btn[data-slot="button"]:active:not([data-disabled]) {
+  transform: translateY(1px);
+}
+
+.demo-surgical-undo .su-btn[data-slot="button"]:focus-visible {
+  outline: 2px solid var(--su-orange);
+  outline-offset: 2px;
+}
+
+.demo-surgical-undo .su-btn[data-slot="button"][data-disabled] {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.demo-surgical-undo .su-btn-play[data-slot="button"] {
+  border-color: var(--su-ink);
+  background: var(--su-ink);
+  color: #ffffff;
+}
+
+.demo-surgical-undo .su-btn-play[data-slot="button"]:hover:not([data-disabled]) {
+  background: #27272a;
+  border-color: #27272a;
+}
+
+.demo-surgical-undo .su-btn-play[data-slot="button"][data-playing="true"] {
+  border-color: var(--su-orange-ink);
+  background: var(--su-orange-ink);
+  color: #ffffff;
+}
+
+.demo-surgical-undo .su-play-glyph {
+  font-size: 0.62rem;
+  line-height: 1;
+  color: var(--su-orange);
+}
+
+.demo-surgical-undo .su-btn-play[data-playing="true"] .su-play-glyph {
+  color: #ffffff;
+}
+
+.demo-surgical-undo .su-btn-ai[data-slot="button"] {
+  border-color: var(--su-orange-border);
+  background: var(--su-orange-soft);
+  color: var(--su-orange-ink);
+}
+
+.demo-surgical-undo .su-btn-ai[data-slot="button"]:hover:not([data-disabled]) {
+  border-color: var(--su-orange);
+  background: #ffe5d8;
+  color: #9c2d00;
+}
+
+.demo-surgical-undo .su-btn-surgical[data-slot="button"][data-armed="true"] {
+  border-color: var(--su-orange-fill);
+  background: var(--su-orange-fill);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -10px rgba(255, 77, 0, 0.72);
+}
+
+.demo-surgical-undo
+  .su-btn-surgical[data-slot="button"][data-armed="true"]:hover:not([data-disabled]) {
+  border-color: #a82e00;
+  background: #a82e00;
+  color: #ffffff;
+}
+
+.demo-surgical-undo .su-action-sep {
+  width: 1px;
+  height: 1.25rem;
+  background: var(--su-hairline-strong);
+  margin-inline: 0.1rem;
+}
+
+.demo-surgical-undo .su-history-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.demo-surgical-undo .su-btn-util[data-slot="button"] {
+  padding-inline: 0.56rem;
+  font-family: var(--su-font-mono);
+  font-size: 0.69rem;
+}
+
+.demo-surgical-undo .su-workspace {
+  display: grid;
+  grid-template-columns: 332px minmax(0, 1fr);
+  gap: 0.72rem;
+  align-items: stretch;
+}
+
+.demo-surgical-undo .su-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.72rem;
+  border-radius: 0.72rem;
+  border: 1px solid var(--su-hairline);
+  background: rgba(255, 255, 255, 0.72);
+  min-width: 0;
+}
+
+.demo-surgical-undo .su-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid var(--su-hairline);
+}
+
+.demo-surgical-undo .su-panel-eyebrow {
+  font-family: var(--su-font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--su-muted);
+  white-space: nowrap;
+}
+
+.demo-surgical-undo .su-tally-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.demo-surgical-undo .su-tally-chip {
+  padding: 0.12rem 0.42rem;
+  border-radius: 999px;
+  font-family: var(--su-font-mono);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-surgical-undo .su-tally-chip[data-source="human"] {
+  background: var(--su-ink);
+  color: #ffffff;
+}
+
+.demo-surgical-undo .su-tally-chip[data-source="agent"] {
+  background: var(--su-orange-fill);
+  color: #ffffff;
+}
+
+.demo-surgical-undo .su-controls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.demo-surgical-undo .su-control-card {
+  padding: 0.58rem 0.66rem;
+  border-radius: 0.58rem;
+  border: 1px solid var(--su-hairline);
+  background: var(--su-panel);
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+.demo-surgical-undo .su-control-card[data-author="human"] {
+  border-color: rgba(17, 17, 17, 0.34);
+}
+
+.demo-surgical-undo .su-control-card[data-author="agent"] {
+  border-color: var(--su-orange-border);
+  background: #fffaf7;
+}
+
+.demo-surgical-undo .su-control-card[data-feedback="agent"] {
+  border-color: var(--su-orange);
+  box-shadow: 0 0 0 2px rgba(255, 77, 0, 0.22);
+}
+
+.demo-surgical-undo .su-control-card[data-feedback="rewound"] {
+  border-color: var(--su-orange);
+  background: var(--su-orange-soft);
+  box-shadow: 0 0 0 2px rgba(255, 77, 0, 0.24);
+}
+
+.demo-surgical-undo .su-control-card[data-feedback="preserved"] {
+  border-color: var(--su-emerald);
+  background: var(--su-emerald-soft);
+  box-shadow: 0 0 0 2px rgba(15, 122, 74, 0.2);
+}
+
+.demo-surgical-undo .su-control-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.demo-surgical-undo .su-control-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.demo-surgical-undo .su-field-label[data-slot="field-label"] {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--su-ink);
+  letter-spacing: -0.01em;
+}
+
+.demo-surgical-undo .su-author-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.38rem;
+  border-radius: 0.26rem;
+  font-family: var(--su-font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  white-space: nowrap;
+  background: var(--su-well);
+  color: var(--su-muted);
+  border: 1px solid var(--su-hairline);
+}
+
+.demo-surgical-undo .su-author-pill[data-author="human"] {
+  background: var(--su-ink);
+  color: #ffffff;
+  border-color: var(--su-ink);
+}
+
+.demo-surgical-undo .su-author-pill[data-author="agent"] {
+  background: var(--su-orange-fill);
+  color: #ffffff;
+  border-color: var(--su-orange-fill);
+}
+
+.demo-surgical-undo .su-author-pill[data-feedback="preserved"] {
+  background: var(--su-emerald);
+  color: #ffffff;
+  border-color: var(--su-emerald);
+}
+
+.demo-surgical-undo .su-author-pill[data-feedback="rewound"] {
+  background: var(--su-orange-soft);
+  color: var(--su-orange-ink);
+  border-color: var(--su-orange);
+}
+
+.demo-surgical-undo .su-slider-field[data-slot="field"],
+.demo-surgical-undo .su-seg-field[data-slot="field"] {
+  gap: 0.42rem;
+}
+
+.demo-surgical-undo .su-slider[data-slot="slider"] {
+  min-width: 0;
+  gap: 0.35rem;
+}
+
+.demo-surgical-undo .su-slider-value[data-slot="slider-value"] {
+  font-family: var(--su-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--su-ink);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.3rem;
+  text-align: end;
+}
+
+.demo-surgical-undo .su-slider-control[data-slot="slider-control"] {
+  height: 1.35rem;
+  cursor: pointer;
+}
+
+.demo-surgical-undo .su-slider-track[data-slot="slider-track"] {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--su-well-deep);
+}
+
+.demo-surgical-undo .su-slider-indicator[data-slot="slider-indicator"] {
+  background: var(--su-ink);
+}
+
+.demo-surgical-undo
+  .su-control-card[data-author="agent"]
+  .su-slider-indicator[data-slot="slider-indicator"] {
+  background: var(--su-orange);
+}
+
+.demo-surgical-undo .su-slider-thumb[data-slot="slider-thumb"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 2px solid var(--su-ink);
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(17, 17, 17, 0.22);
+}
+
+.demo-surgical-undo
+  .su-control-card[data-author="agent"]
+  .su-slider-thumb[data-slot="slider-thumb"] {
+  border-color: var(--su-orange);
+}
+
+.demo-surgical-undo
+  .su-slider[data-slot="slider"]:not([data-dragging])
+  .su-slider-indicator[data-slot="slider-indicator"] {
+  transition:
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    inset-inline-start 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.demo-surgical-undo
+  .su-slider[data-slot="slider"]:not([data-dragging])
+  .su-slider-thumb[data-slot="slider-thumb"] {
+  transition:
+    inset-inline-start 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    right 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.demo-surgical-undo .su-segmented[data-slot="segmented-control"] {
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 0.48rem;
+  border: 1px solid var(--su-hairline-strong);
+  background: var(--su-well);
+  isolation: isolate;
+}
+
+.demo-surgical-undo
+  .su-segmented-indicator[data-slot="segmented-control-indicator"] {
+  position: absolute;
+  z-index: 0;
+  top: var(--segmented-control-indicator-top);
+  left: var(--segmented-control-indicator-left);
+  width: var(--segmented-control-indicator-width);
+  height: var(--segmented-control-indicator-height);
+  border-radius: 0.34rem;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.12);
+  transition:
+    top 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demo-surgical-undo
+  .su-segmented-indicator[data-slot="segmented-control-indicator"][data-activation-direction="none"] {
+  transition: none;
+}
+
+.demo-surgical-undo .su-segmented-item[data-slot="segmented-control-item"] {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  height: 1.78rem;
+  gap: 0.34rem;
+  padding-inline: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--su-muted);
+}
+
+.demo-surgical-undo
+  .su-segmented-item[data-slot="segmented-control-item"][data-checked] {
+  color: var(--su-ink);
+}
+
+.demo-surgical-undo .su-accent-dot {
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.demo-surgical-undo .su-accent-dot[data-swatch="ink"] {
+  background: #111111;
+}
+
+.demo-surgical-undo .su-accent-dot[data-swatch="orange"] {
+  background: #ff4d00;
+}
+
+.demo-surgical-undo .su-accent-dot[data-swatch="emerald"] {
+  background: #0f7a4a;
+}
+
+.demo-surgical-undo .su-switch-field[data-slot="field"] {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.demo-surgical-undo .su-switch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.demo-surgical-undo .su-switch-mode {
+  font-family: var(--su-font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--su-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.demo-surgical-undo .su-switch-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.demo-surgical-undo .su-switch[data-slot="switch"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 44px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--su-hairline-strong);
+  background: var(--su-well-deep);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.demo-surgical-undo .su-switch[data-slot="switch"][data-checked] {
+  border-color: var(--su-ink);
+  background: var(--su-ink);
+}
+
+.demo-surgical-undo
+  .su-control-card[data-author="agent"]
+  .su-switch[data-slot="switch"][data-checked] {
+  border-color: var(--su-orange);
+  background: var(--su-orange);
+}
+
+.demo-surgical-undo .su-switch-thumb[data-slot="switch-thumb"] {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  margin: 0;
+  margin-inline-start: 0;
+  translate: none;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.25);
+  transform: translateX(0);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demo-surgical-undo .su-switch-thumb[data-slot="switch-thumb"][data-checked] {
+  margin: 0;
+  margin-inline-start: 0;
+  translate: none;
+  background: #ffffff;
+  transform: translateX(20px);
+}
+
+[dir="rtl"]
+  .demo-surgical-undo
+  .su-switch-thumb[data-slot="switch-thumb"][data-checked] {
+  transform: translateX(-20px);
+}
+
+.demo-surgical-undo .su-canvas-tray {
+  position: relative;
+  display: flex;
+  padding: 0.65rem;
+  border-radius: 0.72rem;
+  border: 1px solid var(--su-hairline-strong);
+  background-color: #e4e2da;
+  background-image: radial-gradient(
+    rgba(17, 17, 17, 0.13) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  min-width: 0;
+}
+
+.demo-surgical-undo .su-specimen-sheet {
+  --su-headline-size: 38px;
+  --su-card-radius: 8px;
+  --su-spec-bg: #faf9f5;
+  --su-spec-card-bg: #ffffff;
+  --su-spec-visual-bg: #f1efe9;
+  --su-spec-ink: #111111;
+  --su-spec-muted: #5a5852;
+  --su-spec-line: rgba(17, 17, 17, 0.12);
+  --su-spec-accent: #111111;
+  --su-spec-accent-contrast: #ffffff;
+
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+  padding: 1rem 1.15rem 0.92rem;
+  border-radius: calc(var(--su-card-radius) * 0.6 + 6px);
+  border: 1px solid var(--su-spec-line);
+  background: var(--su-spec-bg);
+  color: var(--su-spec-ink);
+  box-shadow: 0 18px 38px -24px rgba(17, 17, 17, 0.28);
+  min-width: 0;
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    border-color 280ms ease,
+    border-radius 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease;
+}
+
+.demo-surgical-undo .su-specimen-sheet[data-theme="obsidian"] {
+  --su-spec-bg: #111111;
+  --su-spec-card-bg: #19191c;
+  --su-spec-visual-bg: #222226;
+  --su-spec-ink: #f5f4ef;
+  --su-spec-muted: #a8a69e;
+  --su-spec-line: rgba(255, 255, 255, 0.12);
+  --su-spec-accent: #f5f4ef;
+  --su-spec-accent-contrast: #111111;
+}
+
+.demo-surgical-undo .su-specimen-sheet[data-accent="orange"] {
+  --su-spec-accent: #c83700;
+  --su-spec-accent-contrast: #ffffff;
+}
+
+.demo-surgical-undo
+  .su-specimen-sheet[data-theme="obsidian"][data-accent="orange"] {
+  --su-spec-accent: #ff6b2b;
+  --su-spec-accent-contrast: #111111;
+}
+
+.demo-surgical-undo .su-specimen-sheet[data-accent="emerald"] {
+  --su-spec-accent: #0f7a4a;
+  --su-spec-accent-contrast: #ffffff;
+}
+
+.demo-surgical-undo
+  .su-specimen-sheet[data-theme="obsidian"][data-accent="emerald"] {
+  --su-spec-accent: #10b981;
+  --su-spec-accent-contrast: #111111;
+}
+
+.demo-surgical-undo .su-specimen-sheet[data-rewinding="true"] {
+  box-shadow:
+    0 0 0 2px var(--su-emerald),
+    0 18px 38px -24px rgba(17, 17, 17, 0.28);
+}
+
+.demo-surgical-undo .su-specimen-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--su-spec-line);
+}
+
+.demo-surgical-undo .su-specimen-folio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--su-font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--su-spec-muted);
+}
+
+.demo-surgical-undo .su-specimen-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: var(--su-spec-accent);
+  transition: background-color 240ms ease;
+}
+
+.demo-surgical-undo .su-token-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.demo-surgical-undo .su-readout-chip {
+  padding: 0.12rem 0.42rem;
+  border-radius: 0.26rem;
+  border: 1px solid var(--su-spec-line);
+  font-family: var(--su-font-mono);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--su-spec-muted);
+}
+
+.demo-surgical-undo .su-readout-chip[data-author="human"] {
+  border-color: var(--su-spec-ink);
+  color: var(--su-spec-ink);
+}
+
+.demo-surgical-undo .su-readout-chip[data-author="agent"] {
+  border-color: var(--su-orange-border);
+  background: var(--su-orange-soft);
+  color: var(--su-orange-ink);
+}
+
+.demo-surgical-undo
+  .su-specimen-sheet[data-theme="obsidian"]
+  .su-readout-chip[data-author="agent"] {
+  border-color: rgba(255, 107, 43, 0.55);
+  background: rgba(255, 77, 0, 0.16);
+  color: #ffb899;
+}
+
+.demo-surgical-undo .su-specimen-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 4.6rem;
+}
+
+.demo-surgical-undo .su-specimen-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.demo-surgical-undo .su-specimen-kicker {
+  margin: 0;
+  font-family: var(--su-font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--su-spec-accent);
+  transition: color 240ms ease;
+}
+
+.demo-surgical-undo .su-specimen-headline {
+  margin: 0;
+  font-family: var(--su-font-serif);
+  font-size: var(--su-headline-size);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--su-spec-ink);
+  transition:
+    font-size 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms ease;
+}
+
+.demo-surgical-undo .su-specimen-hero-aside {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.56rem;
+  border-radius: var(--su-card-radius);
+  border: 1px solid var(--su-spec-line);
+  background: var(--su-spec-card-bg);
+  transition:
+    border-radius 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease;
+}
+
+.demo-surgical-undo .su-accent-swatch {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--su-spec-accent);
+  flex-shrink: 0;
+  transition: background-color 240ms ease;
+}
+
+.demo-surgical-undo .su-specimen-meta-text {
+  font-size: 0.69rem;
+  color: var(--su-spec-muted);
+  white-space: nowrap;
+}
+
+.demo-surgical-undo .su-inline-code {
+  font-family: var(--su-font-mono);
+  font-size: 0.66rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--su-spec-ink);
+}
+
+.demo-surgical-undo .su-specimen-grid {
+  display: grid;
+  gap: 0.68rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.demo-surgical-undo .su-specimen-sheet[data-columns="1"] .su-specimen-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.demo-surgical-undo .su-specimen-sheet[data-columns="2"] .su-specimen-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.demo-surgical-undo .su-specimen-sheet[data-columns="3"] .su-specimen-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.demo-surgical-undo .su-specimen-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--su-card-radius);
+  border: 1px solid var(--su-spec-line);
+  background: var(--su-spec-card-bg);
+  transition:
+    border-radius 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease,
+    border-color 260ms ease;
+}
+
+.demo-surgical-undo
+  .su-specimen-sheet[data-columns="1"]
+  .su-specimen-card {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.demo-surgical-undo
+  .su-specimen-sheet[data-columns="2"]
+  .su-specimen-card:nth-child(3) {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.demo-surgical-undo .su-card-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0.45rem;
+  background: var(--su-spec-visual-bg);
+  border-bottom: 1px solid var(--su-spec-line);
+  min-height: 5.4rem;
+  transition: background-color 260ms ease, border-color 260ms ease;
+}
+
+.demo-surgical-undo
+  .su-specimen-sheet[data-columns="1"]
+  .su-card-visual,
+.demo-surgical-undo
+  .su-specimen-sheet[data-columns="2"]
+  .su-specimen-card:nth-child(3)
+  .su-card-visual {
+  width: 11.5rem;
+  min-height: 4.5rem;
+  border-bottom: 0;
+  border-inline-end: 1px solid var(--su-spec-line);
+  flex-shrink: 0;
+}
+
+.demo-surgical-undo .su-card-svg {
+  width: 100%;
+  height: 4.6rem;
+  color: var(--su-spec-ink);
+}
+
+.demo-surgical-undo .su-svg-accent-fill {
+  fill: var(--su-spec-accent);
+  transition: fill 240ms ease;
+}
+
+.demo-surgical-undo .su-svg-accent-stroke {
+  stroke: var(--su-spec-accent);
+  transition: stroke 240ms ease;
+}
+
+.demo-surgical-undo .su-card-plate {
+  position: absolute;
+  top: 0.38rem;
+  inset-inline-start: 0.45rem;
+  font-family: var(--su-font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--su-spec-muted);
+}
+
+.demo-surgical-undo .su-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.32rem;
+  padding: 0.62rem 0.72rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.demo-surgical-undo .su-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.demo-surgical-undo .su-card-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--su-spec-ink);
+}
+
+.demo-surgical-undo .su-card-metric {
+  font-family: var(--su-font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--su-spec-accent);
+  white-space: nowrap;
+  transition: color 240ms ease;
+}
+
+.demo-surgical-undo .su-card-caption {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--su-spec-muted);
+}
+
+.demo-surgical-undo .su-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-top: 0.32rem;
+  border-top: 1px solid var(--su-spec-line);
+}
+
+.demo-surgical-undo .su-card-tag {
+  padding: 0.1rem 0.38rem;
+  border-radius: calc(var(--su-card-radius) * 0.35 + 2px);
+  background: var(--su-spec-accent);
+  color: var(--su-spec-accent-contrast);
+  font-family: var(--su-font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    border-radius 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demo-surgical-undo .su-card-corner-readout {
+  font-family: var(--su-font-mono);
+  font-size: 0.62rem;
+  color: var(--su-spec-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-surgical-undo .su-specimen-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.42rem 0.68rem;
+  border-radius: 0.46rem;
+  border: 1px solid var(--su-spec-line);
+  background: var(--su-spec-visual-bg);
+  color: var(--su-spec-ink);
+  font-family: var(--su-font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.demo-surgical-undo .su-specimen-banner[data-kind="rewind"] {
+  border-color: var(--su-emerald-border);
+  background: var(--su-emerald-soft);
+  color: #0b5a36;
+}
+
+.demo-surgical-undo .su-specimen-banner[data-kind="agent"] {
+  border-color: var(--su-orange-border);
+  background: var(--su-orange-soft);
+  color: var(--su-orange-ink);
+}
+
+.demo-surgical-undo
+  .su-specimen-sheet[data-theme="obsidian"]
+  .su-specimen-banner[data-kind="agent"] {
+  background: rgba(255, 77, 0, 0.16);
+  color: #ffb899;
+}
+
+.demo-surgical-undo
+  .su-specimen-sheet[data-theme="obsidian"]
+  .su-specimen-banner[data-kind="rewind"] {
+  background: rgba(16, 185, 129, 0.16);
+  color: #86efac;
+}
+
+.demo-surgical-undo .su-banner-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.demo-surgical-undo .su-tape-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  padding: 0.65rem 0.72rem;
+  border-radius: 0.72rem;
+  border: 1px solid var(--su-hairline);
+  background: rgba(255, 255, 255, 0.76);
+  min-width: 0;
+}
+
+.demo-surgical-undo .su-tape-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.demo-surgical-undo .su-tape-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.demo-surgical-undo .su-tape-api-chip {
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.28rem;
+  border: 1px solid var(--su-hairline);
+  background: var(--su-well);
+  font-family: var(--su-font-mono);
+  font-size: 0.62rem;
+  color: var(--su-ink-soft);
+}
+
+.demo-surgical-undo .su-tape-pos {
+  font-family: var(--su-font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--su-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-surgical-undo .su-demo-stage-pill {
+  padding: 0.12rem 0.46rem;
+  border-radius: 999px;
+  background: var(--su-orange-fill);
+  color: #ffffff;
+  font-family: var(--su-font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.demo-surgical-undo .su-tape-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--su-font-mono);
+  font-size: 0.62rem;
+  color: var(--su-muted);
+}
+
+.demo-surgical-undo .su-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.demo-surgical-undo .su-legend-swatch {
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 0.14rem;
+}
+
+.demo-surgical-undo .su-legend-swatch[data-kind="human"] {
+  background: var(--su-ink);
+}
+
+.demo-surgical-undo .su-legend-swatch[data-kind="agent"] {
+  background: var(--su-orange);
+}
+
+.demo-surgical-undo .su-legend-swatch[data-kind="reverted"] {
+  border: 1px dashed var(--su-orange);
+  background: transparent;
+}
+
+.demo-surgical-undo .su-tape-track {
+  display: flex;
+  align-items: stretch;
+  gap: 0.48rem;
+  padding: 0.38rem;
+  border-radius: 0.56rem;
+  border: 1px solid var(--su-hairline);
+  background: var(--su-well);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  min-height: 5.75rem;
+}
+
+.demo-surgical-undo .su-tape-empty {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.65rem;
+  font-size: 0.76rem;
+  color: var(--su-muted);
+  line-height: 1.45;
+}
+
+.demo-surgical-undo .su-tape-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.22rem;
+  min-width: 10.6rem;
+  max-width: 12.2rem;
+  padding: 0.46rem 0.56rem;
+  border-radius: 0.48rem;
+  border: 1px solid var(--su-hairline-strong);
+  background: var(--su-panel);
+  color: var(--su-ink);
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    opacity 200ms ease,
+    transform 140ms ease;
+}
+
+.demo-surgical-undo .su-tape-node:hover {
+  border-color: var(--su-ink);
+  transform: translateY(-1px);
+}
+
+.demo-surgical-undo .su-tape-node:focus-visible {
+  outline: 2px solid var(--su-orange);
+  outline-offset: 2px;
+}
+
+.demo-surgical-undo .su-tape-origin {
+  min-width: 5.5rem;
+  max-width: 6.2rem;
+  justify-content: center;
+  align-items: flex-start;
+  background: #f7f6f2;
+}
+
+.demo-surgical-undo .su-tape-origin-label {
+  font-family: var(--su-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.demo-surgical-undo .su-tape-node[data-actor="human"] {
+  border-top: 3px solid var(--su-ink);
+}
+
+.demo-surgical-undo .su-tape-node[data-actor="agent"] {
+  border-top: 3px solid var(--su-orange);
+}
+
+.demo-surgical-undo .su-tape-node[data-state="current"] {
+  box-shadow: 0 0 0 1.5px var(--su-ink);
+}
+
+.demo-surgical-undo .su-tape-node[data-actor="agent"][data-state="current"] {
+  box-shadow: 0 0 0 1.5px var(--su-orange);
+}
+
+.demo-surgical-undo .su-tape-node[data-state="undone"] {
+  opacity: 0.46;
+  border-style: dashed;
+}
+
+.demo-surgical-undo .su-tape-node[data-state="reverted"] {
+  opacity: 0.62;
+  border-style: dashed;
+  border-color: var(--su-orange-border);
+  background: #f8f4f1;
+}
+
+.demo-surgical-undo .su-tape-node[data-state="reverted"] .su-tape-delta,
+.demo-surgical-undo .su-tape-node[data-state="reverted"] .su-tape-control-name {
+  text-decoration: line-through;
+  color: var(--su-muted);
+}
+
+.demo-surgical-undo .su-tape-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.demo-surgical-undo .su-tape-seq {
+  font-family: var(--su-font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--su-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-surgical-undo .su-tape-source-pill {
+  padding: 0.08rem 0.36rem;
+  border-radius: 0.24rem;
+  font-family: var(--su-font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.demo-surgical-undo .su-tape-source-pill[data-actor="human"] {
+  background: var(--su-ink);
+  color: #ffffff;
+}
+
+.demo-surgical-undo .su-tape-source-pill[data-actor="agent"] {
+  background: var(--su-orange-fill);
+  color: #ffffff;
+}
+
+.demo-surgical-undo .su-tape-control-name {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--su-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-surgical-undo .su-tape-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: var(--su-font-mono);
+  font-size: 0.64rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--su-ink-soft);
+}
+
+.demo-surgical-undo .su-tape-prev {
+  color: var(--su-muted);
+}
+
+.demo-surgical-undo .su-tape-arrow {
+  color: var(--su-muted);
+}
+
+.demo-surgical-undo .su-tape-next {
+  font-weight: 700;
+  color: var(--su-ink);
+}
+
+.demo-surgical-undo .su-tape-status-stamp {
+  align-self: flex-start;
+  padding: 0.06rem 0.34rem;
+  border-radius: 0.22rem;
+  border: 1px solid var(--su-orange);
+  background: var(--su-orange-soft);
+  color: var(--su-orange-ink);
+  font-family: var(--su-font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.demo-surgical-undo .su-tape-status-stamp[data-intact="true"] {
+  border-color: var(--su-emerald);
+  background: var(--su-emerald-soft);
+  color: var(--su-emerald);
+}
+
+@media (max-width: 1024px) {
+  .demo-surgical-undo .su-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-surgical-undo *,
+  .demo-surgical-undo *::before,
+  .demo-surgical-undo *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

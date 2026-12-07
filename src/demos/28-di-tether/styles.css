@@ -1,0 +1,1260 @@
+.demo-di-tether {
+  color-scheme: light;
+  --ui-background: #f3f2ee;
+  --ui-foreground: #111111;
+  --ui-muted: #e5e3dc;
+  --ui-muted-foreground: #52504a;
+  --ui-border: #cfccc3;
+  --ui-input: #b6b2a7;
+  --ui-primary: #111111;
+  --ui-primary-foreground: #ffffff;
+  --ui-ring: rgba(17, 17, 17, 0.22);
+  --ui-ring-border: #111111;
+
+  --dt-ground: #f3f2ee;
+  --dt-stage: #f8f7f4;
+  --dt-surface: #eceae3;
+  --dt-keycap: #faf9f6;
+  --dt-seam: #d4d1c8;
+  --dt-seam-strong: #bbb7ac;
+  --dt-ink: #111111;
+  --dt-muted: #52504a;
+  --dt-obsidian: #000000;
+  --dt-obsidian-card: #101012;
+  --dt-obsidian-tile: #1a1a1d;
+  --dt-obsidian-line: rgba(255, 255, 255, 0.12);
+  --dt-white: #ffffff;
+  --dt-white-muted: #b4b4bc;
+  --dt-green: #22c55e;
+  --dt-green-ink: #15803d;
+  --dt-amber: #f59e0b;
+  --dt-amber-ink: #9a5b00;
+  --dt-orange: #ff4d00;
+  --dt-orange-ink: #b83700;
+
+  --dt-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --dt-morph: cubic-bezier(0.32, 0.72, 0, 1);
+  --dt-font-sans: var(--ui-font-sans, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --dt-font-mono: var(--ui-font-mono, "JetBrains Mono", "SF Mono", ui-monospace, monospace);
+
+  font-family: var(--dt-font-sans);
+  color: var(--dt-ink);
+  background: var(--dt-ground);
+  min-height: calc(100dvh - 3.25rem);
+  padding: 0.65rem 1rem 1rem;
+}
+
+.demo-di-tether .dt-frame {
+  max-width: 1080px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.demo-di-tether .dt-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.15rem 0.2rem 0.45rem;
+  border-bottom: 1px solid var(--dt-seam);
+}
+
+.demo-di-tether .dt-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+}
+
+.demo-di-tether .dt-code {
+  font-family: var(--dt-font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.18rem 0.46rem;
+  border-radius: 0.34rem;
+  background: var(--dt-obsidian);
+  color: var(--dt-white);
+}
+
+.demo-di-tether .dt-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--dt-ink);
+}
+
+.demo-di-tether .dt-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.demo-di-tether .dt-state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-family: var(--dt-font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--dt-seam-strong);
+  background: var(--dt-stage);
+  color: var(--dt-ink);
+}
+
+.demo-di-tether .dt-state-dot {
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 999px;
+  background: var(--dt-muted);
+  transition: background-color 180ms ease;
+}
+
+.demo-di-tether .dt-state-pill[data-detent="docked"] .dt-state-dot {
+  background: var(--dt-ink);
+}
+
+.demo-di-tether .dt-state-pill[data-detent="peek"] .dt-state-dot {
+  background: var(--dt-green);
+}
+
+.demo-di-tether .dt-state-pill[data-detent="sheet"] .dt-state-dot {
+  background: var(--dt-amber);
+}
+
+.demo-di-tether .dt-state-pill[data-detent="detached"] .dt-state-dot {
+  background: var(--dt-orange);
+}
+
+.demo-di-tether .dt-play-btn {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--dt-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  height: 1.95rem;
+  padding: 0 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--dt-obsidian);
+  background: var(--dt-obsidian);
+  color: var(--dt-white);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  transition:
+    transform 120ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.demo-di-tether .dt-play-btn:hover {
+  background: #232326;
+}
+
+.demo-di-tether .dt-play-btn:active {
+  transform: translateY(1px);
+}
+
+.demo-di-tether .dt-play-btn:focus-visible {
+  outline: 2px solid var(--dt-ink);
+  outline-offset: 2px;
+}
+
+.demo-di-tether .dt-play-btn[data-playing] {
+  background: var(--dt-orange);
+  border-color: var(--dt-orange);
+  color: var(--dt-white);
+}
+
+.demo-di-tether .dt-play-btn[data-playing]:hover {
+  background: #e04400;
+}
+
+.demo-di-tether .dt-micro-btn {
+  appearance: none;
+  cursor: pointer;
+  font-family: var(--dt-font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  height: 1.9rem;
+  padding: 0 0.64rem;
+  border-radius: 0.48rem;
+  border: 1px solid var(--dt-seam-strong);
+  background: var(--dt-keycap);
+  color: var(--dt-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 0 rgba(17, 17, 17, 0.06);
+  transition:
+    transform 110ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.demo-di-tether .dt-micro-btn:hover {
+  background: var(--dt-white);
+  border-color: #9e9a8f;
+}
+
+.demo-di-tether .dt-micro-btn:active {
+  transform: translateY(1px);
+}
+
+.demo-di-tether .dt-micro-btn:focus-visible {
+  outline: 2px solid var(--dt-ink);
+  outline-offset: 2px;
+}
+
+.demo-di-tether .dt-micro-btn[data-active] {
+  background: var(--dt-obsidian);
+  border-color: var(--dt-obsidian);
+  color: var(--dt-white);
+  box-shadow: none;
+}
+
+.demo-di-tether .dt-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.demo-di-tether .dt-stage {
+  position: relative;
+  border-radius: 1.35rem;
+  border: 1px solid var(--dt-seam-strong);
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(243, 242, 238, 0.96) 64%,
+      #e9e6df 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 20px 44px -32px rgba(17, 17, 17, 0.24);
+  overflow: hidden;
+}
+
+.demo-di-tether .dt-viewport {
+  position: relative;
+  height: 510px;
+  overflow: hidden;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.demo-di-tether .dt-bezel-rail {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1.2rem;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.07);
+  background: rgba(255, 255, 255, 0.62);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.demo-di-tether .dt-bezel-meta {
+  font-family: var(--dt-font-mono);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--dt-muted);
+}
+
+.demo-di-tether .dt-notch-cap {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--dt-obsidian);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 240ms var(--dt-morph),
+    background-color 180ms ease;
+  pointer-events: none;
+}
+
+.demo-di-tether .dt-root[data-snapped] .dt-notch-cap {
+  width: 146px;
+  height: 20px;
+  background: #1c1c1f;
+  border: 1px dashed rgba(255, 77, 0, 0.65);
+}
+
+.demo-di-tether .dt-root[data-redock-ready] .dt-notch-cap {
+  width: 172px;
+  height: 22px;
+  background: var(--dt-obsidian);
+  border: 1px solid var(--dt-green);
+}
+
+.demo-di-tether .dt-notch-label {
+  font-family: var(--dt-font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--dt-white);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.demo-di-tether .dt-root[data-snapped] .dt-notch-label,
+.demo-di-tether .dt-root[data-redock-ready] .dt-notch-label {
+  opacity: 1;
+}
+
+.demo-di-tether .dt-tether-layer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 480px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.demo-di-tether .dt-tether-svg {
+  width: 600px;
+  height: 480px;
+  display: block;
+  overflow: visible;
+}
+
+.demo-di-tether .dt-tether-neck {
+  fill: var(--dt-obsidian);
+  transition: opacity 140ms ease;
+}
+
+.demo-di-tether .dt-tether-layer[data-snapped] .dt-tether-neck {
+  opacity: 0;
+}
+
+.demo-di-tether .dt-tether-filament {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.25;
+  transition:
+    stroke 140ms ease,
+    opacity 140ms ease,
+    stroke-width 140ms ease;
+}
+
+.demo-di-tether .dt-tether-layer[data-tension-band="mid"] .dt-tether-filament {
+  stroke: rgba(245, 158, 11, 0.72);
+  opacity: 0.7;
+  stroke-width: 1.8;
+}
+
+.demo-di-tether .dt-tether-layer[data-tension-band="high"] .dt-tether-filament {
+  stroke: var(--dt-orange);
+  opacity: 0.95;
+  stroke-width: 2.2;
+}
+
+.demo-di-tether .dt-tether-magnet {
+  fill: none;
+  stroke: var(--dt-muted);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  transition: stroke 140ms ease;
+}
+
+.demo-di-tether .dt-tether-layer[data-redock-ready] .dt-tether-magnet {
+  stroke: var(--dt-green);
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+}
+
+.demo-di-tether .dt-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.demo-di-tether .dt-guide {
+  position: absolute;
+  inset-inline: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transform: translateY(-50%);
+  transition: opacity 180ms ease;
+}
+
+.demo-di-tether .dt-guide[data-zone="peek"] {
+  top: 81px;
+}
+
+.demo-di-tether .dt-guide[data-zone="sheet"] {
+  top: 148px;
+}
+
+.demo-di-tether .dt-guide[data-zone="detached"] {
+  top: 208px;
+}
+
+.demo-di-tether .dt-guide-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-family: var(--dt-font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.16rem 0.48rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--dt-seam);
+  background: rgba(248, 247, 244, 0.92);
+  color: var(--dt-muted);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.demo-di-tether .dt-guide-tick {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--dt-seam-strong);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.demo-di-tether .dt-guide-line {
+  flex: 1;
+  height: 0;
+  border-top: 1.5px dashed rgba(17, 17, 17, 0.17);
+  transition: border-color 160ms ease, border-top-width 160ms ease;
+}
+
+.demo-di-tether .dt-guide-range {
+  flex: none;
+  font-family: var(--dt-font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--dt-muted);
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.3rem;
+  background: rgba(243, 242, 238, 0.92);
+}
+
+.demo-di-tether .dt-guide[data-passed] .dt-guide-line {
+  border-top-color: rgba(17, 17, 17, 0.42);
+}
+
+.demo-di-tether .dt-guide[data-passed] .dt-guide-tag {
+  border-color: var(--dt-seam-strong);
+  color: var(--dt-ink);
+}
+
+.demo-di-tether .dt-guide[data-active] .dt-guide-line {
+  border-top-style: dashed;
+  border-top-width: 2px;
+  border-top-color: var(--dt-ink);
+}
+
+.demo-di-tether .dt-guide[data-active] .dt-guide-tag {
+  background: var(--dt-obsidian);
+  border-color: var(--dt-obsidian);
+  color: var(--dt-white);
+  transform: scale(1.03);
+}
+
+.demo-di-tether .dt-guide[data-zone="peek"][data-active] .dt-guide-tick {
+  background: var(--dt-green);
+}
+
+.demo-di-tether .dt-guide[data-zone="sheet"][data-active] .dt-guide-tick {
+  background: var(--dt-amber);
+}
+
+.demo-di-tether .dt-guide[data-zone="detached"][data-active] .dt-guide-line {
+  border-top-color: var(--dt-orange);
+}
+
+.demo-di-tether .dt-guide[data-zone="detached"][data-active] .dt-guide-tag {
+  background: var(--dt-orange);
+  border-color: var(--dt-orange);
+  color: var(--dt-white);
+}
+
+.demo-di-tether .dt-guide[data-zone="detached"][data-active] .dt-guide-tick {
+  background: var(--dt-white);
+}
+
+.demo-di-tether .dt-guide[data-zone="detached"][data-active] .dt-guide-range {
+  color: var(--dt-orange-ink);
+  font-weight: 700;
+}
+
+.demo-di-tether .dt-guide[data-tick-pulse="a"] .dt-guide-tag {
+  animation: dt-tick-pulse-a 260ms var(--dt-spring);
+}
+
+.demo-di-tether .dt-guide[data-tick-pulse="b"] .dt-guide-tag {
+  animation: dt-tick-pulse-b 260ms var(--dt-spring);
+}
+
+@keyframes dt-tick-pulse-a {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes dt-tick-pulse-b {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1.03);
+  }
+}
+
+.demo-di-tether .dt-island-anchor {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+}
+
+.demo-di-tether .dt-island {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--dt-obsidian);
+  color: var(--dt-white);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 14px 32px -12px rgba(0, 0, 0, 0.42);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  overflow: hidden;
+  --rest-y: 0px;
+  width: 192px;
+  height: 38px;
+  border-radius: 999px;
+  transform: translate3d(
+      var(--pull-x, 0px),
+      var(--pull-y, var(--rest-y)),
+      0
+    )
+    scaleX(var(--pull-scale-x, 1))
+    scaleY(var(--pull-scale-y, 1));
+  transition:
+    width 380ms var(--dt-spring),
+    height 380ms var(--dt-spring),
+    border-radius 360ms var(--dt-morph),
+    transform 460ms var(--dt-spring),
+    box-shadow 260ms ease,
+    border-color 180ms ease;
+}
+
+.demo-di-tether .dt-island[data-detent="peek"] {
+  --rest-y: 62px;
+  width: 320px;
+  height: 112px;
+  border-radius: 26px;
+}
+
+.demo-di-tether .dt-island[data-detent="sheet"] {
+  --rest-y: 126px;
+  width: 440px;
+  height: 228px;
+  border-radius: 30px;
+}
+
+.demo-di-tether .dt-island[data-detent="detached"] {
+  --rest-y: 224px;
+  width: 428px;
+  height: 236px;
+  border-radius: 28px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 26px 52px -14px rgba(0, 0, 0, 0.44),
+    0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.demo-di-tether .dt-island[data-dragging] {
+  cursor: grabbing;
+  transition:
+    width 280ms var(--dt-morph),
+    height 280ms var(--dt-morph),
+    border-radius 260ms var(--dt-morph),
+    border-color 120ms ease;
+}
+
+.demo-di-tether .dt-island[data-tension-band="high"] {
+  border-color: rgba(255, 77, 0, 0.58);
+}
+
+.demo-di-tether .dt-island[data-redock-ready] {
+  border-color: rgba(34, 197, 94, 0.72);
+}
+
+.demo-di-tether .dt-handle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--dt-white-muted);
+  cursor: grab;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  z-index: 3;
+}
+
+.demo-di-tether .dt-island[data-dragging] .dt-handle {
+  cursor: grabbing;
+}
+
+.demo-di-tether .dt-handle:focus-visible {
+  outline: 2px solid var(--dt-white);
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+.demo-di-tether .dt-handle[data-detent="docked"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: flex-end;
+  padding-inline: 0.72rem;
+}
+
+.demo-di-tether .dt-handle:not([data-detent="docked"]) {
+  width: 100%;
+  height: 22px;
+  flex: none;
+  padding-top: 4px;
+}
+
+.demo-di-tether .dt-grip-bar {
+  display: inline-block;
+  width: 34px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.26);
+  transition: background-color 150ms ease, width 150ms ease;
+}
+
+.demo-di-tether .dt-handle[data-detent="docked"] .dt-grip-bar {
+  width: 16px;
+  height: 3px;
+}
+
+.demo-di-tether .dt-handle:hover .dt-grip-bar,
+.demo-di-tether .dt-island[data-dragging] .dt-grip-bar {
+  background: rgba(255, 255, 255, 0.58);
+  width: 42px;
+}
+
+.demo-di-tether .dt-handle[data-detent="docked"]:hover .dt-grip-bar {
+  width: 20px;
+}
+
+.demo-di-tether .dt-panel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transition: opacity 160ms ease, transform 180ms var(--dt-morph);
+}
+
+.demo-di-tether .dt-panel[data-starting-style],
+.demo-di-tether .dt-panel[data-ending-style] {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.demo-di-tether .dt-panel[data-closed] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.demo-di-tether .dt-panel-docked {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.1rem 0 0.72rem;
+  height: 100%;
+  pointer-events: none;
+}
+
+.demo-di-tether .dt-docked-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.demo-di-tether .dt-camera-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #303038 0%, #111114 65%, #000000 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.demo-di-tether .dt-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dt-green);
+}
+
+.demo-di-tether .dt-docked-text {
+  font-family: var(--dt-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--dt-white);
+}
+
+.demo-di-tether .dt-panel-peek {
+  padding: 0.1rem 0.9rem 0.68rem;
+  justify-content: space-between;
+}
+
+.demo-di-tether .dt-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.demo-di-tether .dt-card-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--dt-font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--dt-white-muted);
+}
+
+.demo-di-tether .dt-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dt-green);
+}
+
+.demo-di-tether .dt-kicker-dot[data-tone="amber"] {
+  background: var(--dt-amber);
+}
+
+.demo-di-tether .dt-kicker-dot[data-tone="orange"] {
+  background: var(--dt-orange);
+}
+
+.demo-di-tether .dt-peek-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.demo-di-tether .dt-metric-cell {
+  background: var(--dt-obsidian-card);
+  border: 1px solid var(--dt-obsidian-line);
+  border-radius: 0.62rem;
+  padding: 0.36rem 0.48rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.demo-di-tether .dt-metric-label {
+  font-family: var(--dt-font-mono);
+  font-size: 0.54rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--dt-white-muted);
+}
+
+.demo-di-tether .dt-metric-val {
+  font-family: var(--dt-font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--dt-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-di-tether .dt-metric-unit {
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: var(--dt-white-muted);
+  margin-left: 0.16rem;
+}
+
+.demo-di-tether .dt-panel-sheet {
+  padding: 0.1rem 1rem 0.75rem;
+  justify-content: space-between;
+  gap: 0.48rem;
+}
+
+.demo-di-tether .dt-sheet-toggles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.demo-di-tether .dt-tile-toggle[data-slot="toggle"] {
+  appearance: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  height: auto;
+  min-height: 3.15rem;
+  gap: 0.24rem;
+  padding: 0.46rem 0.58rem;
+  border-radius: 0.78rem;
+  border: 1px solid var(--dt-obsidian-line);
+  background: var(--dt-obsidian-tile);
+  color: var(--dt-white);
+  text-align: left;
+  white-space: normal;
+  line-height: 1.2;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.demo-di-tether .dt-tile-toggle[data-slot="toggle"]:hover {
+  background: #232328;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.demo-di-tether .dt-tile-toggle[data-slot="toggle"]:focus-visible {
+  outline: 2px solid var(--dt-white);
+  outline-offset: 2px;
+}
+
+.demo-di-tether .dt-tile-toggle[data-slot="toggle"][data-pressed] {
+  background: var(--dt-white);
+  border-color: var(--dt-white);
+  color: var(--dt-obsidian);
+}
+
+.demo-di-tether .dt-tile-toggle[data-slot="toggle"][data-pressed]:hover {
+  background: #ededf0;
+  border-color: #ededf0;
+  color: var(--dt-obsidian);
+}
+
+.demo-di-tether .dt-tile-code {
+  font-family: var(--dt-font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+
+.demo-di-tether .dt-tile-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.demo-di-tether .dt-switch-row[data-slot="field"] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.6rem;
+  padding: 0.42rem 0.66rem;
+  border-radius: 0.75rem;
+  background: var(--dt-obsidian-card);
+  border: 1px solid var(--dt-obsidian-line);
+}
+
+.demo-di-tether .dt-switch-label[data-slot="field-label"] {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--dt-white);
+  cursor: pointer;
+}
+
+.demo-di-tether .dt-switch[data-slot="switch"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0;
+  width: 38px;
+  height: 22px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: #2a2a2f;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.demo-di-tether .dt-switch[data-slot="switch"][data-checked] {
+  background: var(--dt-green);
+  border-color: var(--dt-green);
+}
+
+.demo-di-tether .dt-switch[data-slot="switch"]:focus-visible {
+  outline: 2px solid var(--dt-white);
+  outline-offset: 2px;
+}
+
+.demo-di-tether .dt-switch[data-slot="switch"] [data-slot="switch-thumb"] {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  margin-inline-start: 0;
+  border-radius: 999px;
+  background: var(--dt-white);
+  translate: none;
+  transform: translateX(0);
+  transition: transform 180ms var(--dt-spring);
+}
+
+.demo-di-tether
+  .dt-switch[data-slot="switch"][data-checked]
+  [data-slot="switch-thumb"] {
+  translate: none;
+  transform: translateX(16px);
+}
+
+[dir="rtl"]
+  .demo-di-tether
+  .dt-switch[data-slot="switch"][data-checked]
+  [data-slot="switch-thumb"] {
+  translate: none;
+  transform: translateX(-16px);
+}
+
+.demo-di-tether .dt-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.demo-di-tether .dt-island-btn {
+  appearance: none;
+  cursor: pointer;
+  font-family: var(--dt-font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  height: 1.78rem;
+  padding: 0 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--dt-obsidian-tile);
+  color: var(--dt-white);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 100ms ease;
+}
+
+.demo-di-tether .dt-island-btn:hover {
+  background: #29292f;
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.demo-di-tether .dt-island-btn:focus-visible {
+  outline: 2px solid var(--dt-white);
+  outline-offset: 2px;
+}
+
+.demo-di-tether .dt-island-btn[data-tone="primary"] {
+  background: var(--dt-white);
+  border-color: var(--dt-white);
+  color: var(--dt-obsidian);
+  font-weight: 700;
+}
+
+.demo-di-tether .dt-island-btn[data-tone="primary"]:hover {
+  background: #e9e9ec;
+}
+
+.demo-di-tether .dt-island-btn[data-tone="orange"] {
+  background: var(--dt-orange);
+  border-color: var(--dt-orange);
+  color: var(--dt-white);
+  font-weight: 700;
+}
+
+.demo-di-tether .dt-island-btn[data-tone="orange"]:hover {
+  background: #e24400;
+}
+
+.demo-di-tether .dt-panel-detached {
+  padding: 0.1rem 1rem 0.86rem;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.demo-di-tether .dt-detached-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.66rem;
+  border-radius: 0.76rem;
+  background: var(--dt-obsidian-card);
+  border: 1px solid rgba(255, 77, 0, 0.36);
+}
+
+.demo-di-tether .dt-detached-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.demo-di-tether .dt-detached-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--dt-white);
+}
+
+.demo-di-tether .dt-detached-sub {
+  font-family: var(--dt-font-mono);
+  font-size: 0.61rem;
+  color: var(--dt-white-muted);
+}
+
+.demo-di-tether .dt-detached-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.demo-di-tether .dt-status-chip {
+  font-family: var(--dt-font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.46rem;
+  border-radius: 0.4rem;
+  background: var(--dt-obsidian-tile);
+  border: 1px solid var(--dt-obsidian-line);
+  color: var(--dt-white-muted);
+}
+
+.demo-di-tether .dt-status-chip[data-on] {
+  border-color: rgba(34, 197, 94, 0.5);
+  color: var(--dt-white);
+}
+
+.demo-di-tether .dt-stage-hint {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--dt-font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--dt-muted);
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--dt-seam);
+  background: rgba(248, 247, 244, 0.9);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.demo-di-tether .dt-dock-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.55rem 0.9rem;
+  border-top: 1px solid var(--dt-seam);
+  background: var(--dt-stage);
+}
+
+.demo-di-tether .dt-detent-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.demo-di-tether .dt-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  font-family: var(--dt-font-mono);
+  font-size: 0.64rem;
+  color: var(--dt-muted);
+}
+
+.demo-di-tether .dt-tension-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.demo-di-tether .dt-tension-track {
+  width: 78px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-seam);
+  overflow: hidden;
+}
+
+.demo-di-tether .dt-tension-fill {
+  display: block;
+  height: 100%;
+  width: var(--tension-pct, 0%);
+  background: var(--dt-ink);
+  transition: width 120ms ease, background-color 140ms ease;
+}
+
+.demo-di-tether .dt-root[data-tension-band="mid"] .dt-tension-fill {
+  background: var(--dt-amber);
+}
+
+.demo-di-tether .dt-root[data-tension-band="high"] .dt-tension-fill,
+.demo-di-tether .dt-root[data-tension-band="snap"] .dt-tension-fill {
+  background: var(--dt-orange);
+}
+
+.demo-di-tether .dt-readout-strong {
+  color: var(--dt-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-di-tether .dt-kbd-hint {
+  font-family: var(--dt-font-mono);
+  font-size: 0.61rem;
+  color: var(--dt-muted);
+}
+
+.demo-di-tether .dt-bridge-drawer {
+  border-radius: 1rem;
+  border: 1px solid var(--dt-seam-strong);
+  background: var(--dt-stage);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.demo-di-tether .dt-bridge-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.demo-di-tether .dt-bridge-title {
+  font-family: var(--dt-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--dt-ink);
+}
+
+.demo-di-tether .dt-bridge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.demo-di-tether .dt-bridge-log {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.62rem;
+  background: var(--dt-ground);
+  border: 1px solid var(--dt-seam);
+  font-family: var(--dt-font-mono);
+  font-size: 0.64rem;
+  color: var(--dt-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 680px) {
+  .demo-di-tether .dt-island[data-detent="sheet"],
+  .demo-di-tether .dt-island[data-detent="detached"] {
+    width: calc(100vw - 2.6rem);
+    max-width: 440px;
+  }
+
+  .demo-di-tether .dt-kbd-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-di-tether .dt-island,
+  .demo-di-tether .dt-panel,
+  .demo-di-tether .dt-guide-tag {
+    transition-duration: 1ms;
+    animation: none;
+  }
+}

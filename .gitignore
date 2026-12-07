@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs & TypeScript incremental cache
+dist/
+*.tsbuildinfo
+
+# Vite & Vitest caches
+.vite/
+coverage/
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+
+# Logs
+*.log
+
+# Intermediate video rendering artifacts (keep final mp4s, footage, and scripts)
+promo-videos/work/
